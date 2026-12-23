@@ -809,6 +809,18 @@ def recommend_tolerance(provider: str, target_device: str, default: float = 0.5)
     return json.dumps(_recommend_tolerance(provider, target_device, default), indent=2)
 
 
+@mcp.tool()
+@_track_invocation
+def audit_vqe_evidence() -> str:
+    """Audit archived H4 hardware errors and paired H8 simulation gains offline.
+
+    Positive energy gains favor the candidate. Intervals condition on the six
+    tested spacings. This tool neither submits circuits nor approves spending.
+    """
+    from core.vqe import audit
+    return json.dumps(audit(), indent=2, allow_nan=False)
+
+
 if __name__ == "__main__":
     # Full help parser — now that startup is done, show clean usage if asked.
     parser = argparse.ArgumentParser(description="quantum-verifier MCP server")

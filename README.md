@@ -6,14 +6,22 @@ Companion project to [quantum-hardware-mcp](https://github.com/Lokesh-2025/quant
 
 | | |
 |---|---|
-| **Tools** | 48 |
-| **Tests** | 195 — 191 passing, 3 xfailed (external IonQ/IBM account-state issues, not code bugs), 1 xpassed. Composed from today's full run (2 failures) plus a targeted re-run proving the fix; not yet re-confirmed in one single full pass — see POSTMORTEMS.md |
+| **Tools** | 49 |
+| **Earlier suite snapshot** | 195 — 191 passing, 3 xfailed (external IonQ/IBM account-state issues, not code bugs), 1 xpassed. Composed from today's full run (2 failures) plus a targeted re-run proving the fix; not yet re-confirmed in one single full pass — see POSTMORTEMS.md |
 | **Real bugs caught before they cost anything** | See [POSTMORTEMS.md](POSTMORTEMS.md) for the honest, itemized list — deliberately not reduced to a single count here |
 | **Real hardware confirmed** | 3/3 circuits, Forte-Enterprise-1 |
 | **License** | MIT |
 | **Postmortems** | [POSTMORTEMS.md](POSTMORTEMS.md) — real incidents in this project's own tooling, written up honestly |
 
 ---
+
+## VQE evidence audit
+
+Run `python -m core.vqe` with NumPy installed, or call `audit_vqe_evidence()`
+through MCP. Both inspect archived H4 hardware estimates and recompute paired
+H8 simulation comparisons offline. The H8 candidate beats equal-shot populations
+on average but trails the full classical control. [Results, limitations and
+replay instructions](data/vqe/README.md) include five focused tests.
 
 ## Architecture
 
